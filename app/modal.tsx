@@ -1,29 +1,25 @@
-import { Link } from 'expo-router';
-import { StyleSheet } from 'react-native';
+// app/modal.tsx
+import React from "react";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { router } from "expo-router";
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-
-export default function ModalScreen() {
+export default function SimpleModal() {
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="title">This is a modal</ThemedText>
-      <Link href="/" dismissTo style={styles.link}>
-        <ThemedText type="link">Go to home screen</ThemedText>
-      </Link>
-    </ThemedView>
+    <View style={styles.container}>
+      <Text style={styles.title}>This is a modal</Text>
+
+      <TouchableOpacity style={styles.btn} onPress={() => router.push("/")}>
+        <Text style={styles.btnText}>Go to home screen</Text>
+      </TouchableOpacity>
+
+      <View style={{ height: 40 }} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
+  container: { padding: 18, flex: 1, backgroundColor: "#fff" },
+  title: { fontSize: 20, fontWeight: "700", marginBottom: 12 },
+  btn: { padding: 12, backgroundColor: "#0ea5ff", borderRadius: 8, alignItems: "center" },
+  btnText: { color: "#fff", fontWeight: "700" },
 });
